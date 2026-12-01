@@ -1,5 +1,6 @@
 
 import type { CodegenConfig } from '@graphql-codegen/cli';
+import { preprIds } from '@preprio/toolkit/codegen';
 
 /**
  * NOTE: Replace the schema URL below with your own Prepr GraphQL endpoint.
@@ -13,6 +14,9 @@ const config: CodegenConfig = {
   generates: {
     "src/gql/": {
       preset: 'client',
+      // Selects `_id` wherever the schema has one, so live preview and
+      // click-to-edit find every item without hand-written `_id`s.
+      documentTransforms: [preprIds],
       plugins: [],
       presetConfig: {
         fragmentMasking: false,
