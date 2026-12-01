@@ -1,7 +1,7 @@
 /* eslint-disable */
 import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
 export type Maybe<T> = T | null;
-export type InputMaybe<T> = Maybe<T>;
+export type InputMaybe<T> = T | null | undefined;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
 export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
@@ -20,6 +20,14 @@ export type Scalars = {
   Locale: { input: any; output: any; }
   /** The DateTime type adheres to ISO 8601 standard. */
   _DateTime: { input: any; output: any; }
+};
+
+/** Embedded ActiveCampaign form. */
+export type ActiveCampaignEmbed = {
+  __typename?: 'ActiveCampaignEmbed';
+  _id: Scalars['String']['output'];
+  /** ActiveCampaign form ID */
+  embed_id: Scalars['String']['output'];
 };
 
 /** This union type holds all content models. */
@@ -49,6 +57,7 @@ export type Asset = {
   cover?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   duration?: Maybe<Scalars['Int']['output']>;
+  file_size: Scalars['Int']['output'];
   /** The focal point coordinates (x, y) represent percentages of the image dimensions, ranging from 0 to 100. */
   focal_point?: Maybe<_FocalPoint>;
   height?: Maybe<Scalars['Int']['output']>;
@@ -57,6 +66,8 @@ export type Asset = {
   original_name?: Maybe<Scalars['String']['output']>;
   /** Mux Playback ID for Audio & Video assets. */
   playback_id?: Maybe<Scalars['String']['output']>;
+  /** External identifier for each asset if available. */
+  reference_id?: Maybe<Scalars['String']['output']>;
   url?: Maybe<Scalars['String']['output']>;
   width?: Maybe<Scalars['Int']['output']>;
 };
@@ -174,6 +185,8 @@ export type AuthorWhereInput = {
   _created_on_gte?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lt?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lte?: InputMaybe<Scalars['_DateTime']['input']>;
+  /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
@@ -359,6 +372,8 @@ export type CategoryWhereInput = {
   _created_on_gte?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lt?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lte?: InputMaybe<Scalars['_DateTime']['input']>;
+  /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
@@ -593,6 +608,8 @@ export type FaqWhereInput = {
   _created_on_lt?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lte?: InputMaybe<Scalars['_DateTime']['input']>;
   /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
   _id_nany?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -704,6 +721,14 @@ export type InstagramPost = {
   __typename?: 'InstagramPost';
   _id: Scalars['String']['output'];
   url: Scalars['String']['output'];
+};
+
+/** Embedded Jotform form. */
+export type JotformEmbed = {
+  __typename?: 'JotformEmbed';
+  _id: Scalars['String']['output'];
+  /** Jotform form ID */
+  embed_id: Scalars['String']['output'];
 };
 
 /** A model is the content structure of a content item that is used in multiple locations in your CMS. A model consists of a number of fields to store your content. Common examples of models are articles, landing pages and products. */
@@ -860,6 +885,8 @@ export type PageWhereInput = {
   _created_on_lt?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lte?: InputMaybe<Scalars['_DateTime']['input']>;
   /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
   _id_nany?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -901,6 +928,8 @@ export type PageWhereInput = {
 export type Page_Content = Cta | Cards | Contact | Content | Faq | Feature | Hero | Static;
 
 export type Page_ContentWhereInput = {
+  /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
@@ -998,6 +1027,8 @@ export type PostWhereInput = {
   _created_on_gte?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lt?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lte?: InputMaybe<Scalars['_DateTime']['input']>;
+  /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
@@ -1158,6 +1189,8 @@ export type ProductWhereInput = {
   _created_on_lt?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lte?: InputMaybe<Scalars['_DateTime']['input']>;
   /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
   _id_nany?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -1242,6 +1275,8 @@ export type ProductWhereInput = {
 export type Product_Content = Cta | Cards | Contact | Faq | Feature | Static;
 
 export type Product_ContentWhereInput = {
+  /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
@@ -1805,6 +1840,8 @@ export type RedirectWhereInput = {
   _created_on_lt?: InputMaybe<Scalars['_DateTime']['input']>;
   _created_on_lte?: InputMaybe<Scalars['_DateTime']['input']>;
   /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
   _id_nany?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -1855,6 +1892,8 @@ export type Redirect_Destination = Page | Post | Product;
 
 export type Redirect_DestinationWhereInput = {
   /** Matches if the Id field is equal to one of the items in the given list. */
+  _id_all?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Matches if the Id field is equal to one of the items in the given list. */
   _id_any?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Matches if the Id field is not equal to one of the items in the given list. */
   _id_nany?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -1894,11 +1933,11 @@ export type SearchOptionsInput = {
 };
 
 export type SimilarRulesInput = {
-  /** Adjust the weight of AI generated entities in the recommendation algorithm. */
+  /** Adjust the weight of AI generated entities in the recommendation algorithm. Default 1.4 */
   entities?: InputMaybe<Scalars['Float']['input']>;
-  /** Adjust the weight of content references in the recommendation algorithm. */
+  /** Adjust the weight of content references in the recommendation algorithm. Default 1.2 */
   references?: InputMaybe<Scalars['Float']['input']>;
-  /** Adjust the weight of tags in the recommendation algorithm. */
+  /** Adjust the weight of tags in the recommendation algorithm. Default 0.8 */
   tags?: InputMaybe<Scalars['Float']['input']>;
 };
 
@@ -1934,6 +1973,30 @@ export enum StaticComponent {
   /** Testimonials */
   Testimonials = 'TESTIMONIALS'
 }
+
+/** Embedded SuperOffice form. */
+export type SuperOfficeEmbed = {
+  __typename?: 'SuperOfficeEmbed';
+  _id: Scalars['String']['output'];
+  /** SuperOffice form ID */
+  embed_id: Scalars['String']['output'];
+};
+
+/** Remote Source TestProducts. */
+export type TestProducts = {
+  __typename?: 'TestProducts';
+  /** Unique identifier for each remote source item, defined by the remote source. */
+  _id: Scalars['String']['output'];
+  /** This field returns the raw data content in JSON format retrieved from the remote source. */
+  _json: Scalars['Json']['output'];
+};
+
+/** List of Remote Source TestProducts items in a Dynamic Content Field. */
+export type TestProductsCollection = {
+  __typename?: 'TestProductsCollection';
+  /** A list of items. */
+  items: Array<TestProducts>;
+};
 
 export type Text = {
   __typename?: 'Text';
@@ -2022,22 +2085,51 @@ export type _Segment = {
 };
 
 /** This union type contains all components and remote sources. */
-export type _Prepr_Types = ApplePodcast | Assets | BlueskyPost | Button | Cta | Cards | CommerceProductsCollection | Contact | Content | Coordinates | FaqQuestion | FacebookPost | Feature | Hero | HubSpotEmbed | InstagramPost | NavigationItem | PipedriveEmbed | Quote | Resource | Seo | SoundCloudPost | SpotifyPlaylist | Static | Text | ThreadsPost | TikTokPost | TwitterPost | TypeformEmbed | VimeoPost | YouTubePost;
+export type _Prepr_Types = ActiveCampaignEmbed | ApplePodcast | Assets | BlueskyPost | Button | Cta | Cards | CommerceProductsCollection | Contact | Content | Coordinates | FaqQuestion | FacebookPost | Feature | Hero | HubSpotEmbed | InstagramPost | JotformEmbed | NavigationItem | PipedriveEmbed | Quote | Resource | Seo | SoundCloudPost | SpotifyPlaylist | Static | SuperOfficeEmbed | TestProductsCollection | Text | ThreadsPost | TikTokPost | TwitterPost | TypeformEmbed | VimeoPost | YouTubePost;
 
-export type ButtonFragment = { __typename?: 'Button', button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?: { __typename?: 'Category', _slug?: string | null } | { __typename?: 'Page', _slug?: string | null } | { __typename?: 'Post', _slug?: string | null } | null };
+export type ButtonFragment = { __typename?: 'Button', _id: string, button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?:
+    | { __typename?: 'Category', _id: string, _slug?: string | null }
+    | { __typename?: 'Page', _id: string, _slug?: string | null }
+    | { __typename?: 'Post', _id: string, _slug?: string | null }
+   | null };
 
-export type FeatureFragment = { __typename?: 'Feature', _id: string, heading?: string | null, sub_heading?: string | null, image_position?: ImagePosition | null, button?: { __typename?: 'Button', button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?: { __typename?: 'Category', _slug?: string | null } | { __typename?: 'Page', _slug?: string | null } | { __typename?: 'Post', _slug?: string | null } | null } | null, _context?: { __typename?: 'Context', variant_key?: string | null } | null, image?: { __typename?: 'Asset', url?: string | null } | null };
+export type FeatureFragment = { __typename?: 'Feature', _id: string, heading?: string | null, sub_heading?: string | null, image_position?: ImagePosition | null, button?: { __typename?: 'Button', _id: string, button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?:
+      | { __typename?: 'Category', _id: string, _slug?: string | null }
+      | { __typename?: 'Page', _id: string, _slug?: string | null }
+      | { __typename?: 'Post', _id: string, _slug?: string | null }
+     | null } | null, _context?: { __typename?: 'Context', variant_key?: string | null } | null, image?: { __typename?: 'Asset', _id: string, url?: string | null } | null };
 
-export type HeroFragment = { __typename?: 'Hero', _id: string, sub_heading?: string | null, heading?: string | null, image?: { __typename?: 'Asset', url?: string | null, height?: number | null, width?: number | null } | null, _context?: { __typename?: 'Context', variant_key?: string | null } | null, buttons: Array<{ __typename?: 'Button', button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?: { __typename?: 'Category', _slug?: string | null } | { __typename?: 'Page', _slug?: string | null } | { __typename?: 'Post', _slug?: string | null } | null }> };
+export type HeroFragment = { __typename?: 'Hero', _id: string, sub_heading?: string | null, heading?: string | null, image?: { __typename?: 'Asset', _id: string, url?: string | null, height?: number | null, width?: number | null } | null, _context?: { __typename?: 'Context', variant_key?: string | null } | null, buttons: Array<{ __typename?: 'Button', _id: string, button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?:
+      | { __typename?: 'Category', _id: string, _slug?: string | null }
+      | { __typename?: 'Page', _id: string, _slug?: string | null }
+      | { __typename?: 'Post', _id: string, _slug?: string | null }
+     | null }> };
 
 export type GetPageBySlugQueryVariables = Exact<{
   slug?: InputMaybe<Scalars['String']['input']>;
 }>;
 
 
-export type GetPageBySlugQuery = { __typename?: 'Query', Page?: { __typename?: 'Page', title?: string | null, _id: string, content: Array<{ __typename: 'CTA' } | { __typename: 'Cards' } | { __typename: 'Contact' } | { __typename: 'Content' } | { __typename: 'FAQ' } | { __typename: 'Feature', _id: string, heading?: string | null, sub_heading?: string | null, image_position?: ImagePosition | null, button?: { __typename?: 'Button', button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?: { __typename?: 'Category', _slug?: string | null } | { __typename?: 'Page', _slug?: string | null } | { __typename?: 'Post', _slug?: string | null } | null } | null, _context?: { __typename?: 'Context', variant_key?: string | null } | null, image?: { __typename?: 'Asset', url?: string | null } | null } | { __typename: 'Hero', _id: string, sub_heading?: string | null, heading?: string | null, image?: { __typename?: 'Asset', url?: string | null, height?: number | null, width?: number | null } | null, _context?: { __typename?: 'Context', variant_key?: string | null } | null, buttons: Array<{ __typename?: 'Button', button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?: { __typename?: 'Category', _slug?: string | null } | { __typename?: 'Page', _slug?: string | null } | { __typename?: 'Post', _slug?: string | null } | null }> } | { __typename: 'Static' }> } | null };
+export type GetPageBySlugQuery = { __typename?: 'Query', Page?: { __typename?: 'Page', title?: string | null, _id: string, content: Array<
+      | { __typename: 'CTA' }
+      | { __typename: 'Cards' }
+      | { __typename: 'Contact' }
+      | { __typename: 'Content' }
+      | { __typename: 'FAQ' }
+      | { __typename: 'Feature', _id: string, heading?: string | null, sub_heading?: string | null, image_position?: ImagePosition | null, button?: { __typename?: 'Button', _id: string, button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?:
+            | { __typename?: 'Category', _id: string, _slug?: string | null }
+            | { __typename?: 'Page', _id: string, _slug?: string | null }
+            | { __typename?: 'Post', _id: string, _slug?: string | null }
+           | null } | null, _context?: { __typename?: 'Context', variant_key?: string | null } | null, image?: { __typename?: 'Asset', _id: string, url?: string | null } | null }
+      | { __typename: 'Hero', _id: string, sub_heading?: string | null, heading?: string | null, image?: { __typename?: 'Asset', _id: string, url?: string | null, height?: number | null, width?: number | null } | null, _context?: { __typename?: 'Context', variant_key?: string | null } | null, buttons: Array<{ __typename?: 'Button', _id: string, button_type?: ButtonType | null, text?: string | null, external_url?: string | null, link?:
+            | { __typename?: 'Category', _id: string, _slug?: string | null }
+            | { __typename?: 'Page', _id: string, _slug?: string | null }
+            | { __typename?: 'Post', _id: string, _slug?: string | null }
+           | null }> }
+      | { __typename: 'Static' }
+    > } | null };
 
-export const ButtonFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Button"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Button"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"button_type"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"external_url"}},{"kind":"Field","name":{"kind":"Name","value":"link"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Category"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Page"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Post"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}}]}}]}}]} as unknown as DocumentNode<ButtonFragment, unknown>;
-export const FeatureFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Feature"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Feature"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"heading"}},{"kind":"Field","name":{"kind":"Name","value":"sub_heading"}},{"kind":"Field","name":{"kind":"Name","value":"button"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Button"}}]}},{"kind":"Field","name":{"kind":"Name","value":"_context"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"variant_key"}}]}},{"kind":"Field","name":{"kind":"Name","value":"image_position"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"width"},"value":{"kind":"IntValue","value":"870"}},{"kind":"Argument","name":{"kind":"Name","value":"height"},"value":{"kind":"IntValue","value":"570"}}]}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Button"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Button"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"button_type"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"external_url"}},{"kind":"Field","name":{"kind":"Name","value":"link"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Category"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Page"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Post"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}}]}}]}}]} as unknown as DocumentNode<FeatureFragment, unknown>;
-export const HeroFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Hero"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Hero"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"sub_heading"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"preset"},"value":{"kind":"StringValue","value":"Hero","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"width"},"value":{"kind":"IntValue","value":"2000"}}]},{"kind":"Field","name":{"kind":"Name","value":"height"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"_context"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"variant_key"}}]}},{"kind":"Field","name":{"kind":"Name","value":"heading"}},{"kind":"Field","name":{"kind":"Name","value":"buttons"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Button"}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Button"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Button"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"button_type"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"external_url"}},{"kind":"Field","name":{"kind":"Name","value":"link"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Category"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Page"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Post"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}}]}}]}}]} as unknown as DocumentNode<HeroFragment, unknown>;
-export const GetPageBySlugDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetPageBySlug"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Page"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"content"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"__typename"}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Hero"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Hero"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Feature"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Feature"}}]}}]}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Button"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Button"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"button_type"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"external_url"}},{"kind":"Field","name":{"kind":"Name","value":"link"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Category"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Page"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Post"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Hero"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Hero"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"sub_heading"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"preset"},"value":{"kind":"StringValue","value":"Hero","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"width"},"value":{"kind":"IntValue","value":"2000"}}]},{"kind":"Field","name":{"kind":"Name","value":"height"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"_context"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"variant_key"}}]}},{"kind":"Field","name":{"kind":"Name","value":"heading"}},{"kind":"Field","name":{"kind":"Name","value":"buttons"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Button"}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Feature"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Feature"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"heading"}},{"kind":"Field","name":{"kind":"Name","value":"sub_heading"}},{"kind":"Field","name":{"kind":"Name","value":"button"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Button"}}]}},{"kind":"Field","name":{"kind":"Name","value":"_context"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"variant_key"}}]}},{"kind":"Field","name":{"kind":"Name","value":"image_position"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"width"},"value":{"kind":"IntValue","value":"870"}},{"kind":"Argument","name":{"kind":"Name","value":"height"},"value":{"kind":"IntValue","value":"570"}}]}]}}]}}]} as unknown as DocumentNode<GetPageBySlugQuery, GetPageBySlugQueryVariables>;
+export const ButtonFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Button"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Button"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"button_type"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"external_url"}},{"kind":"Field","name":{"kind":"Name","value":"link"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Category"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Page"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Post"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}}]}}]}}]} as unknown as DocumentNode<ButtonFragment, unknown>;
+export const FeatureFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Feature"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Feature"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"heading"}},{"kind":"Field","name":{"kind":"Name","value":"sub_heading"}},{"kind":"Field","name":{"kind":"Name","value":"button"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Button"}}]}},{"kind":"Field","name":{"kind":"Name","value":"_context"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"variant_key"}}]}},{"kind":"Field","name":{"kind":"Name","value":"image_position"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"url"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"width"},"value":{"kind":"IntValue","value":"870"}},{"kind":"Argument","name":{"kind":"Name","value":"height"},"value":{"kind":"IntValue","value":"570"}}]}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Button"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Button"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"button_type"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"external_url"}},{"kind":"Field","name":{"kind":"Name","value":"link"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Category"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Page"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Post"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}}]}}]}}]} as unknown as DocumentNode<FeatureFragment, unknown>;
+export const HeroFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Hero"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Hero"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"sub_heading"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"url"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"preset"},"value":{"kind":"StringValue","value":"Hero","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"width"},"value":{"kind":"IntValue","value":"2000"}}]},{"kind":"Field","name":{"kind":"Name","value":"height"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"_context"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"variant_key"}}]}},{"kind":"Field","name":{"kind":"Name","value":"heading"}},{"kind":"Field","name":{"kind":"Name","value":"buttons"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Button"}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Button"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Button"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"button_type"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"external_url"}},{"kind":"Field","name":{"kind":"Name","value":"link"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Category"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Page"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Post"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}}]}}]}}]} as unknown as DocumentNode<HeroFragment, unknown>;
+export const GetPageBySlugDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetPageBySlug"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"slug"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Page"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"slug"},"value":{"kind":"Variable","name":{"kind":"Name","value":"slug"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"content"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"__typename"}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Hero"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Hero"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Feature"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Feature"}}]}}]}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Button"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Button"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"button_type"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"external_url"}},{"kind":"Field","name":{"kind":"Name","value":"link"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Category"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Page"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Post"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"_slug"}}]}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Hero"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Hero"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"sub_heading"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"url"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"preset"},"value":{"kind":"StringValue","value":"Hero","block":false}},{"kind":"Argument","name":{"kind":"Name","value":"width"},"value":{"kind":"IntValue","value":"2000"}}]},{"kind":"Field","name":{"kind":"Name","value":"height"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"_context"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"variant_key"}}]}},{"kind":"Field","name":{"kind":"Name","value":"heading"}},{"kind":"Field","name":{"kind":"Name","value":"buttons"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Button"}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"Feature"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Feature"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"heading"}},{"kind":"Field","name":{"kind":"Name","value":"sub_heading"}},{"kind":"Field","name":{"kind":"Name","value":"button"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"Button"}}]}},{"kind":"Field","name":{"kind":"Name","value":"_context"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"variant_key"}}]}},{"kind":"Field","name":{"kind":"Name","value":"image_position"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"_id"}},{"kind":"Field","name":{"kind":"Name","value":"url"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"width"},"value":{"kind":"IntValue","value":"870"}},{"kind":"Argument","name":{"kind":"Name","value":"height"},"value":{"kind":"IntValue","value":"570"}}]}]}}]}}]} as unknown as DocumentNode<GetPageBySlugQuery, GetPageBySlugQueryVariables>;

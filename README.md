@@ -38,6 +38,26 @@ In the `codegen.ts` file, replace the schema value `<YOUR_PREPR_GRAPHQL_URL>` wi
 ![preview API URL](https://assets-site.prepr.io//35k5a4g45wuy-preview-access-token.png)
 
 
+## Preview and live preview
+
+With `PREPR_ENV=preview` (set in `.env.example`), the site shows the Prepr preview toolbar and supports
+[live preview](https://github.com/preprio/prepr-toolkit/blob/main/packages/toolkit/docs/live-preview.md):
+inside Prepr's side-by-side preview, the page shows what an editor types before they save.
+Leave `PREPR_ENV` unset on production deployments.
+
+To use it:
+
+1. In Prepr, open **Settings → Access tokens**, check **Enable edit mode** on the *GraphQL Preview* token and save.
+2. Set your environment's preview URL to a deployment of this site that uses that token and runs with `PREPR_ENV=preview`, served over HTTPS.
+
+How it is wired, using [`@preprio/toolkit`](https://github.com/preprio/prepr-toolkit/blob/main/packages/toolkit/docs/nextjs.md):
+
+- `src/prepr-env.ts` defines the preview flag.
+- `src/proxy.ts` runs the Prepr middleware with that flag.
+- `codegen.ts` adds the `preprIds` document transform, so every query selects the `_id` that live preview matches on.
+- `src/app/[[...slug]]/page.tsx` runs the query result through `normalizeQuery`.
+- `src/app/layout.tsx` mounts `PreprRefresh`, which re-renders the page while an editor types and refreshes it on save.
+
 ## Development Server
 
 Start the development server on http://localhost:3000
