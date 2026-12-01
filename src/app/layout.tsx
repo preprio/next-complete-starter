@@ -3,6 +3,8 @@ import NavBar from "@/components/navbar";
 import './globals.css'
 import {Ubuntu} from "next/font/google";
 import { extractAccessToken, PreprTrackingPixel } from '@preprio/toolkit/nextjs'
+import { PreprRefresh } from '@preprio/toolkit/nextjs/live'
+import { isPreview } from '@/prepr-env'
 
 const ubuntu = Ubuntu({weight: ['400', '700'], subsets: ['latin']})
 
@@ -23,6 +25,10 @@ export default async function RootLayout({children,}: {children: React.ReactNode
       <body className={ubuntu.className}>
         <NavBar/>
         {children}
+        {/* Live preview: re-renders the route with the editor's unsaved changes
+            while they type (see `normalizeQuery` in [[...slug]]/page.tsx), and
+            refreshes it on save. */}
+        {isPreview && <PreprRefresh enabled />}
       </body>
     </html>
   );

@@ -2,10 +2,10 @@ import { Suspense } from 'react'
 
 // Helper function to get all the props for the PreprToolbar component (this needs a server component)
 import { getToolbarProps, PreprToolbar } from '@preprio/toolkit/nextjs'
+import { isPreview } from '@/prepr-env'
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
-    // Get the props for the PreprToolbar component and check that the environment variable is set to preview
-    const isPreview = process.env.PREPR_ENV === 'preview'
+    // Get the props for the PreprToolbar component when the preview flag is on
     let toolbarProps = null
     
     // Wrap in try-catch to handle cases where headers() can't be called during static generation

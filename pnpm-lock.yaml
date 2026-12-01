@@ -37,8 +37,8 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0(graphql@16.15.0)
       '@preprio/toolkit':
-        specifier: 0.4.0
-        version: 0.4.0(next@16.4.6(@types/node@25.9.9)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        specifier: 1.0.0
+        version: 1.0.0(graphql@16.15.0)(next@16.4.6(@types/node@25.9.9)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       classnames:
         specifier: ^2.5.1
         version: 2.5.1
@@ -903,16 +903,19 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@preprio/toolkit@0.4.0':
-    resolution: {integrity: sha512-9f1XcbiFe85lw59sd104zlUnDgB/srjOVjAWoVLK0MaeRMEMgQ+pJc2emkbx3G/scJuEfqqXdeuV+bSAubuTIA==}
+  '@preprio/toolkit@1.0.0':
+    resolution: {integrity: sha512-2uOcoplKL2lsYSJu5VzkDcwFQOu2BzDfolANAq8GEwJfVVoINo8bpWQhmas5Pdp2fjmzVjySdCVfMW4+RmnkOw==}
     engines: {node: '>=18.17'}
     peerDependencies:
+      graphql: '>=16'
       next: '>=13'
       react: '>=17'
       react-dom: '>=17'
       svelte: '>=5'
       vue: '>=3.3'
     peerDependenciesMeta:
+      graphql:
+        optional: true
       next:
         optional: true
       react:
@@ -2962,11 +2965,12 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@preprio/toolkit@0.4.0(next@16.4.6(@types/node@25.9.9)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@preprio/toolkit@1.0.0(graphql@16.15.0)(next@16.4.6(@types/node@25.9.9)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
       '@vercel/stega': 1.1.0
       preact: 10.29.8
     optionalDependencies:
+      graphql: 16.15.0
       next: 16.4.6(@types/node@25.9.9)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
