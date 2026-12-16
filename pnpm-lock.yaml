@@ -37,8 +37,8 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0(graphql@16.15.0)
       '@preprio/toolkit':
-        specifier: 1.0.0
-        version: 1.0.0(graphql@16.15.0)(next@16.4.6(@types/node@25.9.9)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        specifier: 1.0.3
+        version: 1.0.3(graphql@16.15.0)(next@16.4.6(@types/node@25.9.9)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       classnames:
         specifier: ^2.5.1
         version: 2.5.1
@@ -903,8 +903,8 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@preprio/toolkit@1.0.0':
-    resolution: {integrity: sha512-2uOcoplKL2lsYSJu5VzkDcwFQOu2BzDfolANAq8GEwJfVVoINo8bpWQhmas5Pdp2fjmzVjySdCVfMW4+RmnkOw==}
+  '@preprio/toolkit@1.0.3':
+    resolution: {integrity: sha512-NeRknv2A9ulBW3xOR5actD2+X5n3eLkNh/4dnaSzZMHnxOGwdVCR9bI7bF2AycHfuuxUsIGYWQ95SgY/7QhzBw==}
     engines: {node: '>=18.17'}
     peerDependencies:
       graphql: '>=16'
@@ -2965,7 +2965,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@preprio/toolkit@1.0.0(graphql@16.15.0)(next@16.4.6(@types/node@25.9.9)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@preprio/toolkit@1.0.3(graphql@16.15.0)(next@16.4.6(@types/node@25.9.9)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
       '@vercel/stega': 1.1.0
       preact: 10.29.8
